@@ -75,12 +75,12 @@ def plan_facts(meals: list) -> dict:
         r = RECIPES.get(meal.get("id"))
         if r is None:
             continue
-        base += r["cost"] * SERVES
+        base += r["cost"]
         for i in r["ingredients"]:
             key = (i["name"], i["unit"])
             row = items.setdefault(key, {"name": i["name"], "amount": 0, "unit": i["unit"]})
             row["amount"] += i["amount"]
-    return {"items": list(items.values()), "baseCost": round(base, 2), "count": len(meals)}
+    return {"items": list(items.values()), "perServing": round(base, 2), "count": len(meals)}
 
 
 def _fix_recipe(value):

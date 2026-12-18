@@ -55,7 +55,7 @@ def test_choosing_recipes_builds_and_then_updates_the_plan():
                                            "context": {"id": "spinach-ricotta-pasta"}}}))
     assert set(kinds(second["messages"])) == {"updateDataModel"}
     paths = [m["updateDataModel"]["path"] for m in second["messages"]]
-    assert paths == ["/plan/meals", "/plan/items", "/plan/baseCost", "/plan/count"]
+    assert paths == ["/plan/meals", "/plan/items", "/plan/perServing", "/plan/count"]
 
 
 def test_the_host_corrects_recipe_facts_and_drops_invented_recipes():
@@ -71,4 +71,4 @@ def test_plan_facts_add_up_shared_ingredients():
     facts = plan_facts([{"id": "lemon-chickpea-stew"}, {"id": "spinach-ricotta-pasta"}])
     spinach = [i for i in facts["items"] if i["name"] == "Spinach"]
     assert spinach == [{"name": "Spinach", "amount": 400, "unit": "g"}]
-    assert facts["baseCost"] == 18.0 and facts["count"] == 2
+    assert facts["perServing"] == 4.5 and facts["count"] == 2

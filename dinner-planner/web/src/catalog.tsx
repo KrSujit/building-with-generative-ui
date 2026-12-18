@@ -86,14 +86,16 @@ const IngredientRow: FC<Props> = ({props}) => (
 );
 
 const CostSummary: FC<Props> = ({props}) => {
-  const total = Number(props.total ?? 0);
+  // Derived here, from the numbers the agent bound: nothing to round or go stale.
+  const perServing = Number(props.perServing ?? 0);
   const people = Number(props.people ?? 1) || 1;
   const meals = Number(props.meals ?? 1) || 1;
+  const total = perServing * people;
   return (
     <div className="cost-summary">
       <span>{props.label ?? 'Total'}</span>
       <strong>{money(total)}</strong>
-      <small>{money(total / people / meals)} per person per dinner</small>
+      <small>{money(perServing / meals)} per person per dinner</small>
     </div>
   );
 };

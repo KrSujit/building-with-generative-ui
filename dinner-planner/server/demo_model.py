@@ -52,6 +52,8 @@ def read_request(text: str) -> dict:
         found["days"] = named
     elif m := re.search(num + r"\s+(?:nights|dinners|days)", t):
         found["days"] = DAYS[:_number(m.group(1)) or 1]
+    elif "weekend" in t:
+        found["days"] = ["Saturday", "Sunday"]
     elif "weeknight" in t or "work week" in t:
         found["days"] = DAYS[:5]
     elif "week" in t:
@@ -203,6 +205,6 @@ people = ServingsStepper("People", $/plan/people)
 shopHead = Text("#### Shopping list")
 items = List(_template($/plan/items, item))
 item = IngredientRow($name, scaleAmount($amount, {SERVES}, $/plan/people), $unit)
-cost = CostSummary("This week", scaleAmount($/plan/baseCost, {SERVES}, $/plan/people), $/plan/people, $/plan/count)
+cost = CostSummary("This week", $/plan/perServing, $/plan/people, $/plan/count)
 $/plan = {ex(plan)}
 </a2ui>"""

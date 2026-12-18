@@ -65,6 +65,7 @@ Widget _recipeCard(BuildContext context, ComponentProps props) {
   final diet = props.string('diet') ?? '';
   return Card(
     margin: const EdgeInsets.symmetric(vertical: 4),
+    clipBehavior: Clip.antiAlias,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(12),
       side: BorderSide(color: colors.outlineVariant),
@@ -184,10 +185,12 @@ Widget _ingredientRow(BuildContext context, ComponentProps props) {
 
 Widget _costSummary(BuildContext context, ComponentProps props) {
   final colors = Theme.of(context).colorScheme;
-  final total = props.number('total') ?? 0;
+  // Derived here, from the numbers the agent bound: nothing to round or go stale.
+  final perServing = props.number('perServing') ?? 0;
   final people = props.number('people') ?? 1;
   final meals = props.number('meals') ?? 1;
-  final each = total / (people == 0 ? 1 : people) / (meals == 0 ? 1 : meals);
+  final total = perServing * people;
+  final each = perServing / (meals == 0 ? 1 : meals);
   return Container(
     margin: const EdgeInsets.only(top: 10),
     padding: const EdgeInsets.all(14),

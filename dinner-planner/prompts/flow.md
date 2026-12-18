@@ -51,10 +51,10 @@ rest of the session, so create it once and afterwards only update its data.
   over `$/plan/items`. Each amount is
   `scaleAmount($amount, 4, $/plan/people)`: the recipe book's amounts serve 4.
   Add up an ingredient that appears in more than one recipe.
-- One `CostSummary` labelled "This week", whose total is
-  `scaleAmount($/plan/baseCost, 4, $/plan/people)`, with people
-  `$/plan/people` and meals `$/plan/count`. `baseCost` is the sum of each
-  chosen recipe's cost times 4.
+- One `CostSummary` labelled "This week", with `$/plan/perServing`,
+  `$/plan/people` and `$/plan/count`. `perServing` is the sum of the chosen
+  recipes' costs per serving; `count` is the number of dinners. The
+  component works out the totals itself.
 
 When every day has a dinner, say so in one sentence.
 

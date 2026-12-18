@@ -85,7 +85,8 @@ def main():
     if flutter:
         step("Building the Flutter client (about a minute)")
         run(["flutter", "pub", "get"], cwd=ROOT / "flutter")
-        run(["flutter", "build", "web", "--base-href", "/flutter/"], cwd=ROOT / "flutter")
+        run(["flutter", "build", "web", "--base-href", "/flutter/", "--no-web-resources-cdn"],
+            cwd=ROOT / "flutter")
 
     if args.gemini and not os.environ.get("GEMINI_API_KEY"):
         fail("--gemini needs the GEMINI_API_KEY environment variable (Chapter 6).")

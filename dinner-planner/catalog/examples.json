@@ -115,7 +115,7 @@
      "id": "root",
      "component": "CostSummary",
      "label": "This week",
-     "total": 38.0,
+     "perServing": 9.5,
      "people": {
       "@path": "/people"
      },
