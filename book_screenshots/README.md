@@ -38,6 +38,10 @@ The screenshots in *Building with Generative UI*, captured on a real machine in 
 
 ![Figure 9.3: The Travel A2UI web client on its sample trip](fig-09-03.png)
 
+## Figure 9.4: The Flutter client in a phone layout, with the trip sheet open
+
+![Figure 9.4: The Flutter client in a phone layout, with the trip sheet open](fig-09-04.png)
+
 ## Figure 9.5: A2UI surfaces outlined in blue, app code outlined in grey
 
 ![Figure 9.5: A2UI surfaces outlined in blue, app code outlined in grey](fig-09-05.png)
@@ -50,4 +54,10 @@ The screenshots in *Building with Generative UI*, captured on a real machine in 
 
 ![Figure 9.7: The Wire tab, Express beside JSON](fig-09-07.png)
 
-Three more screenshots, Figures 9.4, 9.9 and 9.10, are still to be captured and will be added here.
+## Figure 9.9: A2UI messages arriving in the browser's Network panel
+
+![Figure 9.9: A2UI messages arriving in the browser's Network panel](fig-09-09.png)
+
+## Figure 9.10: The opening surface before and after editing flow.md
+
+![Figure 9.10: The opening surface before and after editing flow.md](fig-09-10.png)
