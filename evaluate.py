@@ -112,6 +112,9 @@ class SimulatedModel:
 
 if __name__ == "__main__":
     if "--gemini" in sys.argv:
+        import os
+        if not os.environ.get("GEMINI_API_KEY"):
+            sys.exit("Set GEMINI_API_KEY first (Section 6.6), or run without --gemini.")
         evaluate(lambda case, run: GeminiModel())
     else:
         evaluate(SimulatedModel)

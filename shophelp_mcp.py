@@ -23,7 +23,7 @@ CARD_URI = "a2ui://order-card"
 BASIC = "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
 
 ORDERS = {
-    "A1042": {"item": "Trail running shoes", "status": "Out for delivery",
+    "A1042": {"item": "Blue merino jumper", "status": "Out for delivery",
               "eta": "Arriving today before 6 pm"},
     "A1043": {"item": "Rain jacket", "status": "Shipped",
               "eta": "Arriving Thursday"},

@@ -1,10 +1,13 @@
 # ShopHelp for iPhone, iPad and Mac (Chapter 19)
 
-Add these two files to a new SwiftUI app in Xcode (iOS 17 or macOS 14 or later),
+Add these three files to a new SwiftUI app in Xcode (iOS 17 or macOS 14 or later),
 then add the A2UI package: File > Add Package Dependencies, enter
 https://github.com/a2ui-project/a2ui, choose version 0.13.0 (Up to Next Minor
 Version), and add the products A2UISwiftCore, A2UISwiftUI, BasicCatalog and
 BasicCatalogSwiftUI to the app target.
+
+`ShopHelpButtonStyle.swift` is Listing 19.7, the brand's button style; its
+comment shows the two lines that apply it in `ContentView.swift`.
 
 Run the agent from Chapter 18 first: `python shophelp_server.py`.
 

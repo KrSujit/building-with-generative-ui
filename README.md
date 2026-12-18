@@ -49,13 +49,13 @@ pytest -q tests                                       # 11 tests
 | Agent, macros, preview renderer | `shophelp_agent.py`, `shophelp_macros.py`, `a2ui_preview.py` (imported by the notebooks and tests) | 14–17 |
 | Web server for the clients | `python shophelp_server.py` (add `--gemini` for a real model) → `http://localhost:8000/chat` | 18 |
 | React client | `cd shophelp-web && npm install && npm run dev` · tests: `npm test` | 18, 20 |
-| Flutter client | `cd shophelp_flutter && flutter pub get && flutter run` · tests: `flutter test` | 19, 20, 24 |
+| Flutter client | first time: `cd shophelp_flutter && flutter create . && rm -f test/widget_test.dart` (adds the platform folders; the folder holds only `lib/`, `test/` and `pubspec.yaml`); then `flutter pub get && flutter run -d chrome` · tests: `flutter test` | 19, 20, 24 |
 | SwiftUI client | see `shophelp_swiftui/README.md` (needs a Mac; not compiled for the book) | 19 |
 | Streaming (SSE) | `python shophelp_stream.py`, then `python stream_client.py` | 21 |
 | A2A agent | `python shophelp_a2a.py`, then `python a2a_client.py` (`--text-only`, `--basic-only`) | 21 |
 | MCP server and host | `python mcp_host.py` (starts `shophelp_mcp.py`; `--text` for a text-only host) | 22 |
 | Security guard | `python guard_demo.py` | 23 |
-| Accessibility lint and surfaces | `python a11y_surfaces.py` writes `perf/a11y_before.json` and `perf/a11y_after.json` | 24 |
+| Accessibility lint and surfaces | `python a11y_surfaces.py` writes `perf/a11y_before.json` and `perf/a11y_after.json`; `python a11y_lint.py` then lints both | 24 |
 | Accessibility and timing in a browser | start the React client, then `cd perf && npm install` (it downloads a headless Chrome) and `node axe_check.mjs before` (or `after`), `node render_timing.mjs`, `node update_timing.mjs`, `node template_timing.mjs`; `python perf/validate_timing.py` | 24 |
 | Turn logs and evaluation | `python log_demo.py`, `python evaluate.py` | 25 |
 | The finished app | `python shophelp_app.py --demo` (add `--gemini` for a real model) | 26 |

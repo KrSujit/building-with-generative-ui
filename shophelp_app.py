@@ -11,6 +11,7 @@ clients work unchanged. What is new is everything around the model:
   - every action is authorized for the signed-in user
   - lost surfaces are recovered; every turn is logged
 """
+import hashlib
 import json
 import re
 import sys
@@ -176,8 +177,8 @@ class ShopHelpApp(ShopHelpAgent):
         event = action["action"]
         refusal = authorize_action(self.user, event, ORDERS)
         if refusal:
-            log({"kind": "refused", "user": self.user, "action": event["name"],
-                 "reason": refusal})
+            log({"kind": "refused", "user": pseudonym(self.user),
+                 "action": event["name"], "reason": refusal})
             return "Sorry, I can't do that for this order.", []
         name, sid = event["name"], event["surfaceId"]
         order_id = event["context"].get("orderId")
@@ -240,6 +241,11 @@ class DemoModel:
 # ------------------------------------------------------------- the server
 SESSIONS = {}
 USE_GEMINI, DEMO = "--gemini" in sys.argv, "--demo" in sys.argv
+
+
+def pseudonym(value):
+    """A short one-way hash, so the log never holds the user id itself."""
+    return hashlib.sha256(value.encode()).hexdigest()[:10]
 
 
 def log(record):
