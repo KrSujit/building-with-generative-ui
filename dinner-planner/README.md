@@ -11,6 +11,7 @@ It runs without an API key: a rule-based **demo model** stands in for the
 language model. Add `--gemini` to talk to Gemini instead.
 
 ```bash
+cd ~/a2ui-book/building-with-generative-ui/dinner-planner   # where Chapter 6 cloned it
 python quickstart.py both              # or: react, flutter
 python quickstart.py both --gemini     # needs GEMINI_API_KEY
 ```

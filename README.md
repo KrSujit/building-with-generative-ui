@@ -46,6 +46,7 @@ pytest -q tests                                       # 11 tests
 
 | What | How to run it | Chapter |
 | --- | --- | --- |
+| Dinner Planner, the first app you run | `cd dinner-planner && python quickstart.py both` (add `--gemini` for a real model) → `http://127.0.0.1:8080`; see `dinner-planner/README.md` | 9 |
 | Agent, macros, preview renderer | `shophelp_agent.py`, `shophelp_macros.py`, `a2ui_preview.py` (imported by the notebooks and tests) | 14–17 |
 | Web server for the clients | `python shophelp_server.py` (add `--gemini` for a real model) → `http://localhost:8000/chat` | 18 |
 | React client | `cd shophelp-web && npm install && npm run dev` · tests: `npm test` | 18, 20 |
