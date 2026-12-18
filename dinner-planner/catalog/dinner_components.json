@@ -1,0 +1,204 @@
+{
+  "title": "Dinner Planner catalog",
+  "description": "The A2UI basic catalog plus five dinner-planning components and one function.",
+  "instructions": "Offer a choice of dinners as one `RecipeCard` per recipe, in a `List` template over the recipes in the data model. Ask for the number of people with `ServingsStepper`, never with a `TextField`. In the meal plan, show each planned dinner as a `MealSlot`, each ingredient as an `IngredientRow` and the cost with one `CostSummary`, bound to the plan's cost per serving and the number of people. Amounts that depend on the number of people must use `scaleAmount`, so they follow the stepper without a new turn. Every recipe fact (title, minutes, cost, ingredients) must come from the data model, never from memory.",
+  "components": {
+    "RecipeCard": {
+      "type": "object",
+      "description": "One recipe the user can choose. Use one per option when offering a choice of dinners.",
+      "properties": {
+        "component": {
+          "const": "RecipeCard"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The recipe's name, e.g. 'Lemon chickpea stew'."
+        },
+        "minutes": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "Total cooking time in minutes."
+        },
+        "cost": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "Cost per serving, in dollars."
+        },
+        "action": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "What happens when the user presses Choose."
+        },
+        "diet": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "A short diet label, e.g. 'Vegetarian' or 'Vegan'."
+        },
+        "summary": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "One sentence about the dish."
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "minutes",
+        "cost",
+        "action"
+      ]
+    },
+    "ServingsStepper": {
+      "type": "object",
+      "description": "A minus and plus stepper for how many people are eating. Bind value so later turns can read it.",
+      "properties": {
+        "component": {
+          "const": "ServingsStepper"
+        },
+        "label": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "What is being counted, e.g. 'People'."
+        },
+        "value": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "Bound path holding the current number."
+        },
+        "min": {
+          "type": "integer",
+          "default": 1,
+          "description": "Lowest allowed number."
+        },
+        "max": {
+          "type": "integer",
+          "default": 12,
+          "description": "Highest allowed number."
+        }
+      },
+      "required": [
+        "component",
+        "label",
+        "value"
+      ]
+    },
+    "MealSlot": {
+      "type": "object",
+      "description": "One planned dinner in the meal plan: the day, the recipe and its time.",
+      "properties": {
+        "component": {
+          "const": "MealSlot"
+        },
+        "day": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The day, e.g. 'Monday'."
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The recipe planned for that day."
+        },
+        "minutes": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "Total cooking time in minutes."
+        },
+        "action": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "Optional: what happens when the user presses Swap."
+        }
+      },
+      "required": [
+        "component",
+        "day",
+        "title"
+      ]
+    },
+    "IngredientRow": {
+      "type": "object",
+      "description": "One line of the shopping list: an amount, a unit and an ingredient.",
+      "properties": {
+        "component": {
+          "const": "IngredientRow"
+        },
+        "name": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The ingredient, e.g. 'Chickpeas'."
+        },
+        "amount": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "How much to buy. Use scaleAmount when it depends on the number of people."
+        },
+        "unit": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The unit, e.g. 'g', 'ml' or 'pcs'."
+        }
+      },
+      "required": [
+        "component",
+        "name",
+        "amount"
+      ]
+    },
+    "CostSummary": {
+      "type": "object",
+      "description": "The cost of the plan: the total for everyone, and the cost per person per dinner. It works both out itself from the numbers it is given.",
+      "properties": {
+        "component": {
+          "const": "CostSummary"
+        },
+        "label": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "A heading, e.g. 'This week'."
+        },
+        "perServing": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "The plan's cost for one person: the sum of each chosen recipe's cost per serving."
+        },
+        "people": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "Bound path holding the number of people."
+        },
+        "meals": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "How many dinners the plan has."
+        }
+      },
+      "required": [
+        "component",
+        "perServing",
+        "people"
+      ]
+    }
+  },
+  "functions": {
+    "scaleAmount": {
+      "type": "object",
+      "returnType": "number",
+      "description": "Scales an amount written for one number of people to another, rounded sensibly: 400 for 4 people is 600 for 6. Returns the amount unchanged when either number is missing or zero.",
+      "properties": {
+        "@call": {
+          "const": "scaleAmount"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "$ref": "common_types.json#/$defs/DynamicNumber",
+              "description": "The amount as the recipe gives it."
+            },
+            "from": {
+              "$ref": "common_types.json#/$defs/DynamicNumber",
+              "description": "How many people the recipe serves."
+            },
+            "to": {
+              "$ref": "common_types.json#/$defs/DynamicNumber",
+              "description": "How many people are eating; bind it to the stepper's path."
+            }
+          },
+          "required": [
+            "amount",
+            "from",
+            "to"
+          ],
+          "unevaluatedProperties": false
+        }
+      },
+      "required": [
+        "@call",
+        "args"
+      ]
+    }
+  }
+}

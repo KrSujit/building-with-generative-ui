@@ -1,0 +1,133 @@
+{
+ "RecipeCard": {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "ex_RecipeCard",
+   "catalogId": "https://dinner-planner.example/catalogs/v1/catalog.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "RecipeCard",
+     "title": "Lemon chickpea stew",
+     "minutes": 35,
+     "cost": 2.4,
+     "diet": "Vegan",
+     "summary": "Chickpeas and spinach in a bright lemon and garlic broth.",
+     "action": {
+      "event": {
+       "name": "choose_recipe",
+       "context": {
+        "id": "lemon-chickpea-stew"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "ServingsStepper": {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "ex_ServingsStepper",
+   "catalogId": "https://dinner-planner.example/catalogs/v1/catalog.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "ServingsStepper",
+     "label": "People",
+     "value": {
+      "@path": "/people"
+     }
+    }
+   ],
+   "dataModel": {
+    "people": 4
+   }
+  }
+ },
+ "MealSlot": {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "ex_MealSlot",
+   "catalogId": "https://dinner-planner.example/catalogs/v1/catalog.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "MealSlot",
+     "day": "Monday",
+     "title": "Spinach and ricotta pasta",
+     "minutes": 20
+    }
+   ]
+  }
+ },
+ "IngredientRow": {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "ex_IngredientRow",
+   "catalogId": "https://dinner-planner.example/catalogs/v1/catalog.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Column",
+     "children": [
+      "stepper",
+      "row"
+     ]
+    },
+    {
+     "id": "stepper",
+     "component": "ServingsStepper",
+     "label": "People",
+     "value": {
+      "@path": "/people"
+     }
+    },
+    {
+     "id": "row",
+     "component": "IngredientRow",
+     "name": "Chickpeas",
+     "unit": "g",
+     "amount": {
+      "@call": "scaleAmount",
+      "args": {
+       "amount": 800,
+       "from": 4,
+       "to": {
+        "@path": "/people"
+       }
+      }
+     }
+    }
+   ],
+   "dataModel": {
+    "people": 4
+   }
+  }
+ },
+ "CostSummary": {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "ex_CostSummary",
+   "catalogId": "https://dinner-planner.example/catalogs/v1/catalog.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "CostSummary",
+     "label": "This week",
+     "perServing": 9.5,
+     "people": {
+      "@path": "/people"
+     },
+     "meals": {
+      "@path": "/meals"
+     }
+    }
+   ],
+   "dataModel": {
+    "people": 4,
+    "meals": 4
+   }
+  }
+ }
+}

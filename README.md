@@ -8,7 +8,7 @@ Every example has its expected output, with screenshots, in [`expected_output/`]
 
 ![The React client showing the order card](expected_output/screenshots/web-01-order-card.png)
 
-The screenshots from the book itself, of the tools and the Travel A2UI sample, are in [`book_screenshots/`](book_screenshots/README.md).
+The screenshots from the book itself, of the tools and Chapter 9's Dinner Planner sample, are in [`book_screenshots/`](book_screenshots/README.md).
 
 ## Run it in Colab (nothing to install)
 
