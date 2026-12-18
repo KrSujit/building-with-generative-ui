@@ -137,7 +137,7 @@ class GeminiModel:
     def __init__(self, model: str | None = None):
         from google import genai
         self.client = genai.Client()
-        self.model = model or os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+        self.model = model or os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 
     def stream(self, system: str, history: list):
         from google.genai import types
