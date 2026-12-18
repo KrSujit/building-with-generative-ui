@@ -1,0 +1,10 @@
+{
+  "name": "shophelp-perf",
+  "private": true,
+  "type": "module",
+  "description": "Chapter 24's accessibility and timing scripts. Start the React client (shophelp-web, npm run dev) first.",
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "puppeteer": "^24.0.0"
+  }
+}

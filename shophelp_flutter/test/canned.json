@@ -1,0 +1,70 @@
+[
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "order_A1042",
+   "components": [
+    {
+     "id": "root",
+     "component": "Card",
+     "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+     "child": "body"
+    },
+    {
+     "id": "body",
+     "component": "Column",
+     "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+     "children": [
+      "title",
+      "progress",
+      "rate"
+     ]
+    },
+    {
+     "id": "title",
+     "component": "Text",
+     "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+     "text": "### Order A1042"
+    },
+    {
+     "id": "progress",
+     "component": "DeliveryProgress",
+     "@catalogId": "https://shophelp.example/catalogs/v1/catalog.json",
+     "stages": [
+      "Ordered",
+      "Shipped",
+      "Out for delivery",
+      "Delivered"
+     ],
+     "current": {
+      "@path": "/order/stage"
+     }
+    },
+    {
+     "id": "rate",
+     "component": "StarRating",
+     "@catalogId": "https://shophelp.example/catalogs/v1/catalog.json",
+     "label": "Rate your delivery",
+     "value": {
+      "@path": "/rating"
+     },
+     "onRate": {
+      "event": {
+       "name": "rate_delivery",
+       "context": {
+        "stars": {
+         "@path": "/rating"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "dataModel": {
+    "order": {
+     "stage": 2
+    }
+   }
+  }
+ }
+]

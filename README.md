@@ -1,0 +1,59 @@
+# Building with Generative UI — companion code
+
+The code for *Building with Generative UI: Agent-Driven Interfaces with A2UI 1.0*. Every program and listing in the book is here, with the package versions it was tested with (Appendix D).
+
+## Run it in Colab (nothing to install)
+
+Parts I, III and IV run in Google Colab. Open a chapter's notebook from the `notebooks/` folder; its first cell clones this repository and installs the packages.
+
+| Chapter | Notebook |
+| --- | --- |
+| 1. Why agents need interfaces | `notebooks/ch01-why-agents.ipynb` |
+| 2. The Python you need | `notebooks/ch02-python.ipynb` |
+| 3. JSON and JSON Schema | `notebooks/ch03-json.ipynb` |
+| 4. How user interfaces work | `notebooks/ch04-user-interfaces.ipynb` |
+| 5. How language models and agents work (needs a Gemini key) | `notebooks/ch05-models-and-agents.ipynb` |
+| 6. Your workbench (needs a Gemini key) | `notebooks/ch06-workbench.ipynb` |
+| 7. Principles of generative UI | `notebooks/ch07-principles.ipynb` |
+| 10. Messages and surfaces | `notebooks/ch10-messages.ipynb` |
+| 11. Components and layout | `notebooks/ch11-components.ipynb` |
+| 12. The data model and bindings | `notebooks/ch12-data.ipynb` |
+| 13. Actions, functions and validation | `notebooks/ch13-actions.ipynb` |
+| 14. The Agent SDK | `notebooks/ch14-agent.ipynb` |
+| 15. Inference formats | `notebooks/ch15-formats.ipynb` |
+| 16. Macros | `notebooks/ch16-macros.ipynb` |
+| 17. How renderers work | `notebooks/ch17-renderers.ipynb` |
+
+`notebooks/data/` holds the files each chapter saves for the next (`order_status.jsonl`, `order_card.jsonl`, `order_card_v2.jsonl`, `returns_form.jsonl`, `return_booked.jsonl`), so any notebook can be started on its own. For a Gemini key, add `GEMINI_API_KEY` under Colab's *Secrets* (the key icon).
+
+## Run it on your computer (Parts V and VI)
+
+You need Python 3.11+ (3.13 tested), Node.js 20+ (22 tested) and, for the mobile client, Flutter 3.47+ (3.50.3 tested).
+
+```bash
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+pytest -q tests                                       # 11 tests
+```
+
+| What | How to run it | Chapter |
+| --- | --- | --- |
+| Agent, macros, preview renderer | `shophelp_agent.py`, `shophelp_macros.py`, `a2ui_preview.py` (imported by the notebooks and tests) | 14–17 |
+| Web server for the clients | `python shophelp_server.py` (add `--gemini` for a real model) → `http://localhost:8000/chat` | 18 |
+| React client | `cd shophelp-web && npm install && npm run dev` · tests: `npm test` | 18, 20 |
+| Flutter client | `cd shophelp_flutter && flutter pub get && flutter run` · tests: `flutter test` | 19, 20, 24 |
+| SwiftUI client | see `shophelp_swiftui/README.md` (needs a Mac; not compiled for the book) | 19 |
+| Streaming (SSE) | `python shophelp_stream.py`, then `python stream_client.py` | 21 |
+| A2A agent | `python shophelp_a2a.py`, then `python a2a_client.py` (`--text-only`, `--basic-only`) | 21 |
+| MCP server and host | `python mcp_host.py` (starts `shophelp_mcp.py`; `--text` for a text-only host) | 22 |
+| Security guard | `python guard_demo.py` | 23 |
+| Accessibility lint and surfaces | `python a11y_surfaces.py` writes `perf/a11y_before.json` and `perf/a11y_after.json` | 24 |
+| Accessibility and timing in a browser | start the React client, then `cd perf && npm install && node axe_check.mjs before` (or `after`), `node render_timing.mjs`, `node update_timing.mjs`, `node template_timing.mjs`; `python perf/validate_timing.py` | 24 |
+| Turn logs and evaluation | `python log_demo.py`, `python evaluate.py` | 25 |
+| The finished app | `python shophelp_app.py --demo` (add `--gemini` for a real model) | 26 |
+
+Everything except the `--gemini` options runs without an API key: a scripted or rule-based model stands in for the real one.
+
+## What was tested
+
+On Linux with Python 3.13, Node.js 22 and Flutter 3.50.3, in December 2026: the Python tests (11 pass), every script and server above with its client, the React tests (4 pass) and production build, the Flutter tests (all pass), the Chapter 24 browser scripts in headless Chrome, and every notebook from top to bottom except the cells that call Gemini.

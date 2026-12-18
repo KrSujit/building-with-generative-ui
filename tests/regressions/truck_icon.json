@@ -1,0 +1,4 @@
+{"ask": "Where is my order A1042?",
+ "note": "Logged 2026-12-03: the model used an icon name that is not in the catalog.",
+ "bad": "Here it is.\n<a2ui>\nsurface(\"order_A1042\")\n$/order = {id: \"A1042\", status: \"Shipped\"}\nroot = Card(Column([Row([Icon(\"truck\"), Text($/order/status)])]))\n</a2ui>",
+ "good": "Here it is.\n<a2ui>\nsurface(\"order_A1042\")\n$/order = {id: \"A1042\", status: \"Shipped\"}\nroot = Card(Column([Row([Icon(\"check\"), Text($/order/status)])]))\n</a2ui>"}

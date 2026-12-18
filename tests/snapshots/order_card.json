@@ -1,0 +1,110 @@
+[
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "order_A1042",
+   "components": [
+    {
+     "component": "Text",
+     "id": "root__title",
+     "text": "### Order A1042",
+     "variant": "body",
+     "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+    },
+    {
+     "component": "Text",
+     "id": "root__item",
+     "text": "Blue merino jumper",
+     "variant": "body",
+     "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+    },
+    {
+     "component": "Icon",
+     "id": "root__icon_1",
+     "@accessibility": {
+      "hidden": true
+     },
+     "name": "check",
+     "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+    },
+    {
+     "component": "Text",
+     "id": "root__status",
+     "@accessibility": {
+      "live": "polite"
+     },
+     "text": "Shipped, arrives Thursday 18 December",
+     "variant": "body",
+     "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+    },
+    {
+     "component": "Row",
+     "id": "root__row_1",
+     "children": [
+      "root__icon_1",
+      "root__status"
+     ],
+     "justify": "start",
+     "align": "center",
+     "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+    },
+    {
+     "component": "Divider",
+     "id": "root__divider_1",
+     "axis": "horizontal",
+     "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+    },
+    {
+     "component": "Text",
+     "id": "root__address",
+     "text": "Parcelway to 14 Elm Road, Leeds LS6 2AB",
+     "variant": "caption",
+     "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+    },
+    {
+     "component": "Text",
+     "id": "root__text_1",
+     "text": "Track parcel",
+     "variant": "body",
+     "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+    },
+    {
+     "component": "Button",
+     "id": "root__track",
+     "child": "root__text_1",
+     "variant": "primary",
+     "action": {
+      "event": {
+       "name": "track_order",
+       "context": {
+        "orderId": "A1042"
+       }
+      }
+     },
+     "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+    },
+    {
+     "component": "Column",
+     "id": "root__column_1",
+     "children": [
+      "root__title",
+      "root__item",
+      "root__row_1",
+      "root__divider_1",
+      "root__address",
+      "root__track"
+     ],
+     "justify": "start",
+     "align": "stretch",
+     "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+    },
+    {
+     "component": "Card",
+     "id": "root",
+     "child": "root__column_1",
+     "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+    }
+   ]
+  }
+ }
+]

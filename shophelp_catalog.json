@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shophelp.example/catalogs/v1/catalog.json",
+  "catalogId": "https://shophelp.example/catalogs/v1/catalog.json",
+  "protocolVersion": "1.0",
+  "title": "ShopHelp catalog",
+  "instructions": "Use `DeliveryProgress` whenever you show where a parcel is. Ask for a delivery rating with `StarRating` only after an order has been delivered.",
+  "components": {
+    "DeliveryProgress": {
+      "type": "object",
+      "description": "Shows how far a parcel has travelled, as a row of named stages.",
+      "allowedParents": ["Card", "Column"],
+      "properties": {
+        "component": {"const": "DeliveryProgress"},
+        "stages": {
+          "type": "array",
+          "items": {"type": "string"},
+          "minItems": 2,
+          "maxItems": 6,
+          "description": "The stage names in order, such as Ordered, Shipped, Out for delivery, Delivered."
+        },
+        "current": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "Index of the stage the parcel has reached, from 0."
+        }
+      },
+      "required": ["component", "stages", "current"]
+    },
+    "StarRating": {
+      "type": "object",
+      "description": "Lets the user give from 1 to 5 stars.",
+      "properties": {
+        "component": {"const": "StarRating"},
+        "label": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "What is being rated, read by screen readers."
+        },
+        "value": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "Bind to a data model path; the user's choice is written there."
+        },
+        "onRate": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "Runs after the user picks a number of stars."
+        }
+      },
+      "required": ["component", "label", "value"]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {"$ref": "#/components/DeliveryProgress"},
+        {"$ref": "#/components/StarRating"}
+      ],
+      "discriminator": {"propertyName": "component"}
+    },
+    "anyFunction": {"not": {}}
+  }
+}

@@ -1,0 +1,29 @@
+/* ShopHelp's brand, applied to the basic catalog through its CSS variables. */
+:root {
+  --a2ui-color-primary: #3d4db7;
+  --a2ui-color-primary-hover: #2f3c94;
+  --a2ui-color-on-primary: #ffffff;
+  --a2ui-color-surface: #ffffff;
+  --a2ui-color-border: #c9cfd6;
+  --a2ui-border-radius: 12px;
+  --a2ui-font-family-title: Georgia, serif;
+}
+
+body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; }
+.shophelp { max-width: 640px; margin: 0 auto; padding: 16px; }
+.chat p { padding: 8px 12px; border-radius: 10px; max-width: 80%; width: fit-content; }
+.chat .user { background: #3d4db7; color: #fff; margin-left: auto; }
+.chat .agent { background: #fff; }
+.surfaces { display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }
+form { display: flex; gap: 8px; }
+form input { flex: 1; padding: 8px; }
+
+/* ShopHelp's own components (Chapter 20). */
+.delivery-progress { display: flex; list-style: none; padding: 0; margin: 8px 0; gap: 4px; }
+.delivery-progress li { flex: 1; padding: 6px 8px; font-size: 13px; text-align: center;
+  border-top: 4px solid var(--a2ui-color-border); color: #5b6675; }
+.delivery-progress li.done { border-top-color: var(--a2ui-color-primary); }
+.delivery-progress li.current { border-top-color: var(--a2ui-color-primary); color: inherit; font-weight: 600; }
+.star-rating button { font-size: 28px; background: none; border: none; cursor: pointer;
+  color: var(--a2ui-color-border); padding: 0 2px; }
+.star-rating button.on { color: #e0a100; }
