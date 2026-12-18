@@ -1,0 +1,14 @@
+$ cd perf && node axe_check.mjs after
+[]
+<img src="https://img.shophelp.example/shoes.png" alt="Blue trail running shoes" style="object-fit:cover;" class="a2ui-image a2ui-image-icon">
+<a2ui-icon aria-hidden="true" inert=""><!----><i class="material-icons a2ui-icon" aria-hidden="true"><!--?lit$625425886$-->edit</i></a2ui-icon>
+<a2ui-icon aria-hidden="true" inert=""><!----><i class="material-icons a2ui-icon" aria-hidden="true"><!--?lit$625425886$-->delete</i></a2ui-icon>
+<a2ui-basic-text aria-live="polite"><!----><span class="a2ui-text a2ui-text-caption"><em><!--?lit$625425886$-->Return window closes in 12 days</em></span></a2ui-basic-text>
+  heading "Return an item"
+  image "Blue trail running shoes"
+  StaticText "Trail running shoes, size 42"
+  StaticText "Reason for return"
+  textbox "Reason for return"
+  button "Edit return"
+  button "Delete item from return"
+    StaticText "Return window closes in 12 days"

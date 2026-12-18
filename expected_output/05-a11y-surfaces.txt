@@ -1,0 +1,3 @@
+$ python a11y_surfaces.py
+wrote ~/building-with-generative-ui/perf/a11y_before.json
+wrote ~/building-with-generative-ui/perf/a11y_after.json

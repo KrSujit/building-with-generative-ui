@@ -1,0 +1,4 @@
+$ python a2a_client.py --basic-only
+{"text": "Here is where order A1042 is."}
+--- action
+{"text": "Thanks, I have noted 'rate_delivery'."}

@@ -1,0 +1,41 @@
+$ curl -s localhost:8000/chat -d '{"session": "s1", "text": "I want to return the jumper from A1042", "metadata": {"a2uiRendererCapabilities": {"1.0": {"supportedCatalogIds": ["https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"]}}}}' | python -m json.tool | head -40
+{
+    "text": "Let's start your return.",
+    "messages": [
+        {
+            "version": "1.0",
+            "createSurface": {
+                "surfaceId": "return_A1042",
+                "components": [
+                    {
+                        "component": "Text",
+                        "id": "root__title",
+                        "text": "### Return Blue merino jumper",
+                        "variant": "body",
+                        "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+                    },
+                    {
+                        "component": "ChoicePicker",
+                        "id": "root__reason",
+                        "label": "Why are you returning it?",
+                        "variant": "mutuallyExclusive",
+                        "options": [
+                            {
+                                "label": "Too small",
+                                "value": "Too small"
+                            },
+                            {
+                                "label": "Too large",
+                                "value": "Too large"
+                            },
+                            {
+                                "label": "Not as described",
+                                "value": "Not as described"
+                            },
+                            {
+                                "label": "Changed my mind",
+                                "value": "Changed my mind"
+                            }
+                        ],
+                        "value": {
+                            "@path": "/return/reason"

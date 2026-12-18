@@ -1,0 +1,8 @@
+$ cd perf && node render_timing.mjs
+{"n":10,"median_ms":62,"bytes":1094}
+{"n":50,"median_ms":72,"bytes":4694}
+{"n":100,"median_ms":83,"bytes":9195}
+{"n":250,"median_ms":107,"bytes":23145}
+{"n":500,"median_ms":218,"bytes":46395}
+{"n":1000,"median_ms":391,"bytes":92896}
+{"n":2000,"median_ms":499,"bytes":188896}

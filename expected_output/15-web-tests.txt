@@ -1,0 +1,14 @@
+$ cd shophelp-web && npm test
+
+> shophelp-web@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 ~/building-with-generative-ui/shophelp-web
+
+
+ Test Files  4 passed (4)
+      Tests  4 passed (4)
+   Start at  03:45:41
+   Duration  1.01s (environment 60%, import 22%, tests 16%, transform 2%, worker 1%)
+

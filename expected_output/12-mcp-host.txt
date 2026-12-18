@@ -1,0 +1,28 @@
+$ python mcp_host.py
+Tools the model sees: ['track_order']
+  (reading a2ui://order-card)
+track_order -> Order A1042 (Trail running shoes): Out for delivery. Arriving today before 6 pm.
+Card
+  Column
+    ### Order A1042
+    Trail running shoes
+    Out for delivery
+    Arriving today before 6 pm
+    [ Cancel order ]
+Tap 'Cancel order' -> Order A1042 is cancelled.
+Card
+  Column
+    ### Order A1042
+    Trail running shoes
+    Cancelled
+    Refund within 5 working days
+    [ Cancel order ]
+track_order A1043 -> Order A1043 (Rain jacket): Shipped. Arriving Thursday.
+Card
+  Column
+    ### Order A1043
+    Rain jacket
+    Shipped
+    Arriving Thursday
+    [ Cancel order ]
+track_order A9999 -> I can't find order A9999.

@@ -1,0 +1,3 @@
+$ cd perf && node update_timing.mjs
+{"update":"updateDataModel, one value","median_ms":38,"bytes":96}
+{"update":"resend everything","median_ms":86,"bytes":92867}

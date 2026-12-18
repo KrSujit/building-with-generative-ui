@@ -1,0 +1,11 @@
+$ python log_demo.py
+turns: 40
+first reply accepted: 88%
+needed a repair:      10%
+fell back to text:    2%
+turns with guard findings: 0%
+turns with a11y findings: 12%
+turns with unresolved findings: 8%
+most common rejections:
+  8 x Value 'truck' is not a valid enum choice for property 'name'
+total time: median 4 ms, slowest 17 ms

@@ -1,0 +1,41 @@
+$ curl -s localhost:8000/chat -d '{"session": "s1", "text": "Where is my order A1042?"}' | python -m json.tool | head -40
+{
+    "text": "Here is order A1042.",
+    "messages": [
+        {
+            "version": "1.0",
+            "createSurface": {
+                "surfaceId": "order_A1042",
+                "components": [
+                    {
+                        "component": "Text",
+                        "id": "root__title",
+                        "text": "### Order A1042",
+                        "variant": "body",
+                        "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+                    },
+                    {
+                        "component": "Text",
+                        "id": "root__item",
+                        "text": "Blue merino jumper",
+                        "variant": "body",
+                        "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+                    },
+                    {
+                        "component": "Icon",
+                        "id": "root__icon_1",
+                        "@accessibility": {
+                            "hidden": true
+                        },
+                        "name": "check",
+                        "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+                    },
+                    {
+                        "component": "Text",
+                        "id": "root__status",
+                        "@accessibility": {
+                            "live": "polite"
+                        },
+                        "text": "Shipped, arrives Thursday 18 December",
+                        "variant": "body",
+                        "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"

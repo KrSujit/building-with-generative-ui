@@ -2,27 +2,33 @@
 
 The code for *Building with Generative UI: Agent-Driven Interfaces with A2UI 1.0*. Every program and listing in the book is here, with the package versions it was tested with (Appendix D).
 
+## Expected output
+
+Every example has its expected output, with screenshots, in [`expected_output/`](expected_output/README.md): the React and Flutter apps, the A2UI cards the notebooks draw, and a terminal screenshot of every script, server and test run. The notebooks are saved with their outputs too.
+
+![The React client showing the order card](expected_output/screenshots/web-01-order-card.png)
+
 ## Run it in Colab (nothing to install)
 
 Parts I, III and IV run in Google Colab. Open a chapter's notebook from the `notebooks/` folder; its first cell clones this repository and installs the packages.
 
 | Chapter | Notebook |
 | --- | --- |
-| 1. Why agents need interfaces | `notebooks/ch01-why-agents.ipynb` |
-| 2. The Python you need | `notebooks/ch02-python.ipynb` |
-| 3. JSON and JSON Schema | `notebooks/ch03-json.ipynb` |
-| 4. How user interfaces work | `notebooks/ch04-user-interfaces.ipynb` |
-| 5. How language models and agents work (needs a Gemini key) | `notebooks/ch05-models-and-agents.ipynb` |
-| 6. Your workbench (needs a Gemini key) | `notebooks/ch06-workbench.ipynb` |
-| 7. Principles of generative UI | `notebooks/ch07-principles.ipynb` |
-| 10. Messages and surfaces | `notebooks/ch10-messages.ipynb` |
-| 11. Components and layout | `notebooks/ch11-components.ipynb` |
-| 12. The data model and bindings | `notebooks/ch12-data.ipynb` |
-| 13. Actions, functions and validation | `notebooks/ch13-actions.ipynb` |
-| 14. The Agent SDK | `notebooks/ch14-agent.ipynb` |
-| 15. Inference formats | `notebooks/ch15-formats.ipynb` |
-| 16. Macros | `notebooks/ch16-macros.ipynb` |
-| 17. How renderers work | `notebooks/ch17-renderers.ipynb` |
+| 1. Why agents need interfaces | [`ch01-why-agents`](notebooks/ch01-why-agents.ipynb) · [Open in Colab](https://colab.research.google.com/github/KrSujit/building-with-generative-ui/blob/main/notebooks/ch01-why-agents.ipynb) |
+| 2. The Python you need | [`ch02-python`](notebooks/ch02-python.ipynb) · [Open in Colab](https://colab.research.google.com/github/KrSujit/building-with-generative-ui/blob/main/notebooks/ch02-python.ipynb) |
+| 3. JSON and JSON Schema | [`ch03-json`](notebooks/ch03-json.ipynb) · [Open in Colab](https://colab.research.google.com/github/KrSujit/building-with-generative-ui/blob/main/notebooks/ch03-json.ipynb) |
+| 4. How user interfaces work | [`ch04-user-interfaces`](notebooks/ch04-user-interfaces.ipynb) · [Open in Colab](https://colab.research.google.com/github/KrSujit/building-with-generative-ui/blob/main/notebooks/ch04-user-interfaces.ipynb) |
+| 5. How language models and agents work (needs a Gemini key) | [`ch05-models-and-agents`](notebooks/ch05-models-and-agents.ipynb) · [Open in Colab](https://colab.research.google.com/github/KrSujit/building-with-generative-ui/blob/main/notebooks/ch05-models-and-agents.ipynb) |
+| 6. Your workbench (needs a Gemini key) | [`ch06-workbench`](notebooks/ch06-workbench.ipynb) · [Open in Colab](https://colab.research.google.com/github/KrSujit/building-with-generative-ui/blob/main/notebooks/ch06-workbench.ipynb) |
+| 7. Principles of generative UI | [`ch07-principles`](notebooks/ch07-principles.ipynb) · [Open in Colab](https://colab.research.google.com/github/KrSujit/building-with-generative-ui/blob/main/notebooks/ch07-principles.ipynb) |
+| 10. Messages and surfaces | [`ch10-messages`](notebooks/ch10-messages.ipynb) · [Open in Colab](https://colab.research.google.com/github/KrSujit/building-with-generative-ui/blob/main/notebooks/ch10-messages.ipynb) |
+| 11. Components and layout | [`ch11-components`](notebooks/ch11-components.ipynb) · [Open in Colab](https://colab.research.google.com/github/KrSujit/building-with-generative-ui/blob/main/notebooks/ch11-components.ipynb) |
+| 12. The data model and bindings | [`ch12-data`](notebooks/ch12-data.ipynb) · [Open in Colab](https://colab.research.google.com/github/KrSujit/building-with-generative-ui/blob/main/notebooks/ch12-data.ipynb) |
+| 13. Actions, functions and validation | [`ch13-actions`](notebooks/ch13-actions.ipynb) · [Open in Colab](https://colab.research.google.com/github/KrSujit/building-with-generative-ui/blob/main/notebooks/ch13-actions.ipynb) |
+| 14. The Agent SDK | [`ch14-agent`](notebooks/ch14-agent.ipynb) · [Open in Colab](https://colab.research.google.com/github/KrSujit/building-with-generative-ui/blob/main/notebooks/ch14-agent.ipynb) |
+| 15. Inference formats | [`ch15-formats`](notebooks/ch15-formats.ipynb) · [Open in Colab](https://colab.research.google.com/github/KrSujit/building-with-generative-ui/blob/main/notebooks/ch15-formats.ipynb) |
+| 16. Macros | [`ch16-macros`](notebooks/ch16-macros.ipynb) · [Open in Colab](https://colab.research.google.com/github/KrSujit/building-with-generative-ui/blob/main/notebooks/ch16-macros.ipynb) |
+| 17. How renderers work | [`ch17-renderers`](notebooks/ch17-renderers.ipynb) · [Open in Colab](https://colab.research.google.com/github/KrSujit/building-with-generative-ui/blob/main/notebooks/ch17-renderers.ipynb) |
 
 `notebooks/data/` holds the files each chapter saves for the next (`order_status.jsonl`, `order_card.jsonl`, `order_card_v2.jsonl`, `returns_form.jsonl`, `return_booked.jsonl`), so any notebook can be started on its own. For a Gemini key, add `GEMINI_API_KEY` under Colab's *Secrets* (the key icon).
 

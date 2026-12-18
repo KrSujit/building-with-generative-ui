@@ -1,0 +1,3 @@
+$ python mcp_host.py --text
+Tools the model sees: ['track_order']
+Text-only host shows: Order A1042 (Trail running shoes): Out for delivery. Arriving today before 6 pm.

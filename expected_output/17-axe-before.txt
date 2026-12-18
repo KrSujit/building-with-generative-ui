@@ -1,0 +1,22 @@
+$ cd perf && node axe_check.mjs before
+[
+ {
+  "id": "button-name",
+  "impact": "critical",
+  "help": "Buttons must have discernible text",
+  "nodes": [
+   "a2ui-basic-button:nth-child(1) > .a2ui-button.a2ui-button-default[type=\"button\"]",
+   "a2ui-basic-button:nth-child(2) > .a2ui-button.a2ui-button-default[type=\"button\"]"
+  ]
+ }
+]
+<img src="https://img.shophelp.example/shoes.png" alt="" style="object-fit:cover;" class="a2ui-image a2ui-image-icon">
+<a2ui-icon><!----><i class="material-icons a2ui-icon" aria-hidden="true"><!--?lit$301705343$-->edit</i></a2ui-icon>
+<a2ui-icon><!----><i class="material-icons a2ui-icon" aria-hidden="true"><!--?lit$301705343$-->delete</i></a2ui-icon>
+  heading "Return an item"
+  StaticText "Trail running shoes, size 42"
+  StaticText "Reason for return"
+  textbox "Reason for return"
+  button
+  button
+  StaticText "Return window closes in 12 days"

@@ -1,0 +1,13 @@
+$ cd shophelp_flutter && flutter test --reporter expanded
+00:00 +0: loading ~/building-with-generative-ui/shophelp_flutter/test/catalog_test.dart
+00:00 +0: ~/building-with-generative-ui/shophelp_flutter/test/catalog_test.dart: draws ShopHelp components and sends the rating
+00:01 +1: ~/building-with-generative-ui/shophelp_flutter/test/catalog_test.dart: draws ShopHelp components and sends the rating
+00:02 +2: ~/building-with-generative-ui/shophelp_flutter/test/a11y_test.dart: icon-only buttons, no labels
+before: passed=false SemanticsNode#12(Rect.fromLTRB(12.0, 150.0, 78.0, 198.0), actions: [focus, tap], flags: [isButton, hasEnabledState, isEnabled, isFocusable]): expected tappable node to have semantic label, but none was found.
+SemanticsNode#13(Rect.fromLTRB(86.0, 150.0, 152.0, 198.0), actions: [focus, tap], flags: [isButton, hasEnabledState, isEnabled, isFocusable]): expected tappable node to have semantic label, but none was found.
+00:03 +3: ~/building-with-generative-ui/shophelp_flutter/test/a11y_test.dart: icon-only buttons with @accessibility labels
+after: passed=false SemanticsNode#14(Rect.fromLTRB(0.0, 0.0, 66.0, 48.0), actions: [focus, tap], flags: [isButton, hasEnabledState, isEnabled, isFocusable]): expected tappable node to have semantic label, but none was found.
+SemanticsNode#16(Rect.fromLTRB(0.0, 0.0, 66.0, 48.0), actions: [focus, tap], flags: [isButton, hasEnabledState, isEnabled, isFocusable]): expected tappable node to have semantic label, but none was found.
+00:03 +4: ~/building-with-generative-ui/shophelp_flutter/test/a11y_test.dart: buttons with an icon and visible text
+text: passed=true 
+00:03 +5: All tests passed!

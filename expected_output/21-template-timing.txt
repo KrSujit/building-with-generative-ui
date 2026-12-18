@@ -1,0 +1,3 @@
+$ cd perf && node template_timing.mjs
+{"n":1000,"median_ms":268,"bytes":32318}
+{"n":2000,"median_ms":523,"bytes":64318}

@@ -1,0 +1,5 @@
+$ python a2a_client.py | cut -c1-160
+{"text": "Here is where order A1042 is."}
+{"data": {"createSurface": {"dataModel": {"order": {"stage": 2.0}}, "surfaceId": "order_A1042", "components": [{"@catalogId": "https://a2ui.org/specification/v1
+--- action
+{"text": "Thanks, I have noted 'rate_delivery'."}

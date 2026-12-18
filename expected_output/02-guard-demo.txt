@@ -1,0 +1,8 @@
+$ python guard_demo.py
+BLOCKED: markdown link points outside ShopHelp: https://shophe1p-billing.example/login
+BLOCKED: openUrl points outside ShopHelp: http://shophe1p-billing.example/verify
+cancel_order {'orderId': 'A1042'} -> allowed
+cancel_order {'orderId': 'B2001'} -> order B2001 does not belong to this user
+refund_all {} -> unknown action 'refund_all'
+rate_delivery {'stars': 5, 'admin': True} -> unexpected context keys ['admin']
+poisoned reply is valid A2UI

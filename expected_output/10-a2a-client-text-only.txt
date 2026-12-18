@@ -1,0 +1,2 @@
+$ python a2a_client.py --text-only
+{"text": "Here is where order A1042 is."}

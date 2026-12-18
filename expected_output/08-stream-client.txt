@@ -1,0 +1,25 @@
+$ python stream_client.py
+ 0.11s text  'Let me l'
+ 0.14s text  'ook that'
+ 0.17s text  ' up. Ord'
+ 0.20s text  'er A1042'
+ 0.23s text  ' left ou'
+ 0.26s text  'r wareho'
+ 0.29s text  'use on M'
+ 0.32s text  'onday an'
+ 0.35s text  'd is wit'
+ 0.38s text  'h the co'
+ 0.41s text  'urier no'
+ 0.44s text  'w.'
+ 0.75s a2ui  ['createSurface']
+ 0.87s a2ui  ['updateComponents']
+ 0.93s a2ui  ['updateComponents']
+ 0.96s a2ui  ['updateComponents']
+ 1.00s a2ui  ['updateComponents']
+ 1.40s a2ui  ['updateComponents']
+ 1.43s text  'Any'
+ 1.46s text  'thing el'
+ 1.49s text  'se I can'
+ 1.52s text  ' help wi'
+ 1.55s text  'th?'
+ 1.55s done
