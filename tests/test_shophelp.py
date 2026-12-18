@@ -88,6 +88,18 @@ def test_recovers_from_lost_surface():
 def test_guard_blocks_phishing():
     import guard_demo
     assert len(check_outgoing(guard_demo.poisoned)) == 2
+    # Tricky addresses: each must be caught, the genuine ones must pass.
+    text = lambda t: [{"version": "1.0", "updateComponents": {"surfaceId": "s",
+        "components": [{"id": "t", "component": "Text", "text": t}]}}]
+    tricky = ["[x](https://evil.example\\@shophelp.example/a)",   # backslash
+              "[x](https://me@evil.example/a)",                     # user info
+              "[x][1]\n\n[1]: https://evil.example/a",               # reference link
+              "<https://evil.example/a>",                           # autolink
+              "[x]( https://evil.example/a)",                       # leading space
+              "![pixel](https://evil.example/p.png)"]                # tracking image
+    for t in tricky:
+        assert check_outgoing(text(t)), t
+    assert check_outgoing(text("[Track](https://shophelp.example/t/A1042)")) == []
     # ...and refuses actions with a missing, extra or foreign orderId.
     from shophelp_guard import authorize_action
     orders = {"A1042": {"owner": "u-17"}, "B2001": {"owner": "u-99"}}

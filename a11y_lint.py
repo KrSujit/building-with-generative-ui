@@ -64,3 +64,15 @@ def lint(messages: list) -> list[str]:
         found.append(f"{assertive} assertive live regions: they interrupt "
                      "the user; use 'polite' for all but urgent alerts.")
     return found
+
+
+if __name__ == "__main__":
+    # Lint the two return forms that a11y_surfaces.py writes to perf/.
+    import json
+    import pathlib
+    for name in ("before", "after"):
+        path = pathlib.Path(__file__).parent / "perf" / f"a11y_{name}.json"
+        found = lint(json.loads(path.read_text())["first"]["messages"])
+        print(f"{name}:" + ("" if found else " no problems found"))
+        for line in found:
+            print("  " + line)

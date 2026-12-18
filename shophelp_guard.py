@@ -8,15 +8,33 @@ import json
 import re
 from urllib.parse import urlparse
 
+from markdown_it import MarkdownIt
+
 ALLOWED_HOSTS = {"shophelp.example", "img.shophelp.example"}
-URL_PROPS = {"url", "posterUrl"}         # Image, Video, AudioPlayer
-MD_LINK = re.compile(r"\]\(([^)\s]+)")   # [text](url) inside Markdown
+URL_PROPS = {"url", "posterUrl"}           # Image, Video, AudioPlayer
+UNSAFE = re.compile(r"[\\\s\x00-\x1f\x7f]")  # backslash, spaces, control chars
+MARKDOWN = MarkdownIt("commonmark")         # the parser the web client uses
 MAX_MESSAGE_BYTES = 64_000
 
 
 def _host_ok(url: str) -> bool:
+    if UNSAFE.search(url):     # browsers and urlparse read these differently
+        return False
     parts = urlparse(url)
-    return parts.scheme == "https" and parts.hostname in ALLOWED_HOSTS
+    return (parts.scheme == "https" and parts.hostname in ALLOWED_HOSTS
+            and parts.username is None and parts.password is None)
+
+
+def _markdown_urls(text: str) -> list:
+    """Every link and image address a Markdown renderer would produce."""
+    found = []
+    for block in MARKDOWN.parse(text):
+        for token in block.children or []:
+            if token.type == "link_open":
+                found.append(("markdown link", token.attrGet("href")))
+            elif token.type == "image":
+                found.append(("markdown image", token.attrGet("src")))
+    return found
 
 
 def _walk(value, found):
@@ -36,7 +54,7 @@ def _walk(value, found):
         for inner in value:
             _walk(inner, found)
     elif isinstance(value, str):
-        found += [("markdown link", u) for u in MD_LINK.findall(value)]
+        found += _markdown_urls(value)
 
 
 def check_outgoing(messages: list) -> list[str]:
