@@ -49,7 +49,7 @@ class GeminiModel:
     def __init__(self, model=None):
         from google import genai
         self.client = genai.Client()         # reads GEMINI_API_KEY
-        self.model = model or os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+        self.model = model or os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 
     def reply(self, system_prompt, history):
         from google.genai import types
