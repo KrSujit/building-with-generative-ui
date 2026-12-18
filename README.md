@@ -28,7 +28,7 @@ Parts I, III and IV run in Google Colab. Open a chapter's notebook from the `not
 
 ## Run it on your computer (Parts V and VI)
 
-You need Python 3.11+ (3.13 tested), Node.js 20+ (22 tested) and, for the mobile client, Flutter 3.47+ (3.50.3 tested).
+You need Python 3.11 or later (3.15.3 and 3.11 tested), Node.js 22.12 or later (26.15.1 LTS and 22.24 tested) and, for the mobile client, Flutter 3.50 or later (3.50.3 tested).
 
 ```bash
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
@@ -48,7 +48,7 @@ pytest -q tests                                       # 11 tests
 | MCP server and host | `python mcp_host.py` (starts `shophelp_mcp.py`; `--text` for a text-only host) | 22 |
 | Security guard | `python guard_demo.py` | 23 |
 | Accessibility lint and surfaces | `python a11y_surfaces.py` writes `perf/a11y_before.json` and `perf/a11y_after.json` | 24 |
-| Accessibility and timing in a browser | start the React client, then `cd perf && npm install && node axe_check.mjs before` (or `after`), `node render_timing.mjs`, `node update_timing.mjs`, `node template_timing.mjs`; `python perf/validate_timing.py` | 24 |
+| Accessibility and timing in a browser | start the React client, then `cd perf && npm install` (it downloads a headless Chrome) and `node axe_check.mjs before` (or `after`), `node render_timing.mjs`, `node update_timing.mjs`, `node template_timing.mjs`; `python perf/validate_timing.py` | 24 |
 | Turn logs and evaluation | `python log_demo.py`, `python evaluate.py` | 25 |
 | The finished app | `python shophelp_app.py --demo` (add `--gemini` for a real model) | 26 |
 
@@ -56,4 +56,4 @@ Everything except the `--gemini` options runs without an API key: a scripted or 
 
 ## What was tested
 
-On Linux with Python 3.13, Node.js 22 and Flutter 3.50.3, in December 2026: the Python tests (11 pass), every script and server above with its client, the React tests (4 pass) and production build, the Flutter tests (all pass), the Chapter 24 browser scripts in headless Chrome, and every notebook from top to bottom except the cells that call Gemini.
+On Linux in December 2026, with the newest releases at the time (Python 3.15.3 and 3.11, Node.js 26.15.1, Flutter 3.50.3, and the package versions pinned in `requirements.txt`, `package.json` and `pubspec.yaml`): the Python tests (11 pass), every script and server above with its client, the React tests (4 pass) and production build, the Flutter tests (all pass), the Chapter 24 browser scripts in headless Chrome, and every notebook from top to bottom except the cells that call Gemini.

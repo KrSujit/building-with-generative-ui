@@ -14,16 +14,16 @@ CAPABILITIES = {"1.0": {"supportedCatalogIds": [
 
 
 def send(parts, context_id, can_draw=True):
-    message = {"role": "user", "messageId": str(uuid.uuid4()),
+    message = {"role": "ROLE_USER", "messageId": str(uuid.uuid4()),
                "contextId": context_id, "parts": parts}
-    headers = {}
+    headers = {"A2A-Version": "1.0"}
     if can_draw:
         message["metadata"] = {"a2uiRendererCapabilities": CAPABILITIES}
-        headers["X-A2A-Extensions"] = A2UI_EXTENSION
-    request = {"jsonrpc": "2.0", "id": 1, "method": "message/send",
+        headers["A2A-Extensions"] = A2UI_EXTENSION
+    request = {"jsonrpc": "2.0", "id": 1, "method": "SendMessage",
                "params": {"message": message}}
     reply = httpx.post(AGENT, json=request, headers=headers, timeout=30).json()
-    return reply["result"]["parts"]
+    return reply["result"]["message"]["parts"]
 
 
 if __name__ == "__main__":
@@ -31,7 +31,7 @@ if __name__ == "__main__":
     if "--basic-only" in sys.argv:
         CAPABILITIES["1.0"]["supportedCatalogIds"] = CAPABILITIES["1.0"]["supportedCatalogIds"][:1]
     context = str(uuid.uuid4())
-    for part in send([{"kind": "text", "text": "Where is my order A1042?"}],
+    for part in send([{"text": "Where is my order A1042?"}],
                      context, can_draw):
         print(json.dumps(part)[:300])
     action = {"version": "1.0", "action": {
@@ -40,6 +40,6 @@ if __name__ == "__main__":
         "context": {"stars": 4}}}
     if can_draw:
         print("--- action")
-        for part in send([{"kind": "data", "data": action,
-                           "metadata": {"mimeType": "application/a2ui+json"}}], context):
+        for part in send([{"data": action, "mediaType": "application/a2ui+json"}],
+                         context):
             print(json.dumps(part)[:300])

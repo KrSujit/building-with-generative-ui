@@ -54,7 +54,7 @@ class A2uiHost:
     async def call(self, name, arguments):
         result = await self.session.call_tool(name, arguments)
         words = " ".join(c.text for c in result.content if c.type == "text")
-        if result.isError:                   # failed calls draw nothing
+        if result.is_error:                   # failed calls draw nothing
             return words
         for uri in template_uris(result, self.tools[name]):
             if uri not in self.cache:        # Step 2: read once, then cache
@@ -63,7 +63,7 @@ class A2uiHost:
                 self.cache[uri] = json.loads(read.contents[0].text)
             self.apply_template(uri)         # Step 3
         for c in result.content:             # Step 4: the per-call data
-            if c.type == "resource" and c.resource.mimeType == A2UI_MIME:
+            if c.type == "resource" and c.resource.mime_type == A2UI_MIME:
                 self.preview.send(json.loads(c.resource.text))
         return words
 

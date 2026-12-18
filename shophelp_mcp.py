@@ -5,7 +5,7 @@ One layout template (a2ui://order-card), one model-facing tool
 
 Run over stdio (how desktop hosts start it):
     python shophelp_mcp.py
-Needs: pip install "mcp>=1.20,<2" a2ui-agent-sdk
+Needs: pip install "mcp>=2.3,<3" a2ui-agent-sdk
 """
 import asyncio
 import json
@@ -13,9 +13,7 @@ from typing import Any
 
 import mcp.server.stdio
 from mcp import types
-from mcp.server.lowlevel import NotificationOptions, Server
-from mcp.server.lowlevel.helper_types import ReadResourceContents
-from mcp.server.models import InitializationOptions
+from mcp.server import Server, ServerRequestContext
 
 from a2ui.core.basic_catalog import BasicCatalog
 from a2ui.utils import validate_payload
@@ -59,54 +57,55 @@ ORDER_CARD = [
 validate_payload([BasicCatalog("1.0")], ORDER_CARD)
 
 LINK = {"resourceUri": CARD_URI, "mimeType": A2UI_MIME}
-app = Server("shophelp")
 
 
-@app.list_resources()
-async def list_resources() -> list[types.Resource]:
-    return [types.Resource(uri=CARD_URI, name="order_card",
-                           title="Order card", mimeType=A2UI_MIME,
-                           description="Order card bound to /headline, "
-                           "/item, /status, /eta and /orderId.")]
+async def list_resources(ctx: ServerRequestContext,
+                         params) -> types.ListResourcesResult:
+    return types.ListResourcesResult(resources=[
+        types.Resource(uri=CARD_URI, name="order_card",
+                       title="Order card", mime_type=A2UI_MIME,
+                       description="Order card bound to /headline, "
+                       "/item, /status, /eta and /orderId.")])
 
 
-@app.read_resource()
-async def read_resource(uri) -> list[ReadResourceContents]:
-    if str(uri) == CARD_URI:
-        return [ReadResourceContents(content=json.dumps(ORDER_CARD),
-                                     mime_type=A2UI_MIME)]
-    raise ValueError(f"Unknown resource: {uri}")
+async def read_resource(ctx: ServerRequestContext,
+                        params: types.ReadResourceRequestParams
+                        ) -> types.ReadResourceResult:
+    if params.uri == CARD_URI:
+        return types.ReadResourceResult(contents=[types.TextResourceContents(
+            uri=CARD_URI, mime_type=A2UI_MIME, text=json.dumps(ORDER_CARD))])
+    raise ValueError(f"Unknown resource: {params.uri}")
 
 
 # --- 2. Tools: one for the model, one reserved for the surface ------------
-@app.list_tools()
-async def list_tools() -> list[types.Tool]:
-    return [
+async def list_tools(ctx: ServerRequestContext,
+                     params) -> types.ListToolsResult:
+    return types.ListToolsResult(tools=[
         types.Tool(
             name="track_order",
             description="Look up a ShopHelp order and show its status.",
-            inputSchema={"type": "object",
-                         "properties": {"order_id": {"type": "string"}},
-                         "required": ["order_id"]},
+            input_schema={"type": "object",
+                          "properties": {"order_id": {"type": "string"}},
+                          "required": ["order_id"]},
             _meta={"org.a2ui/ui": LINK, "ui": LINK}),
         types.Tool(
             name="a2ui_action",
             description="Receives button presses from ShopHelp surfaces.",
-            inputSchema={"type": "object",
-                         "properties": {
-                             "name": {"type": "string"},
-                             "surfaceId": {"type": "string"},
-                             "sourceComponentId": {"type": "string"},
-                             "timestamp": {"type": "string"},
-                             "context": {"type": "object"},
-                             "userMessage": {"type": "string"},
-                             "metadata": {"type": "object"}},
-                         "required": ["name", "surfaceId",
-                                      "sourceComponentId", "timestamp",
-                                      "context"]},
+            input_schema={"type": "object",
+                          "properties": {
+                              "name": {"type": "string"},
+                              "surfaceId": {"type": "string"},
+                              "sourceComponentId": {"type": "string"},
+                              "timestamp": {"type": "string"},
+                              "context": {"type": "object"},
+                              "userMessage": {"type": "string"},
+                              "metadata": {"type": "object"}},
+                          "required": ["name", "surfaceId",
+                                       "sourceComponentId", "timestamp",
+                                       "context"]},
             _meta={"org.a2ui/ui": {"visibility": ["app"]},
                    "ui": {"visibility": ["app"]}}),
-    ]
+    ])
 
 
 def ui_result(summary: str, messages: list) -> types.CallToolResult:
@@ -118,7 +117,7 @@ def ui_result(summary: str, messages: list) -> types.CallToolResult:
             types.EmbeddedResource(
                 type="resource",
                 resource=types.TextResourceContents(
-                    uri=f"{CARD_URI}/data", mimeType=A2UI_MIME,
+                    uri=f"{CARD_URI}/data", mime_type=A2UI_MIME,
                     text=json.dumps(messages)),
                 annotations=types.Annotations(audience=["user"])),
         ],
@@ -134,16 +133,27 @@ def order_data(order_id: str, order: dict, status: str) -> list:
                   "eta": order["eta"]}}}]
 
 
-@app.call_tool()
-async def call_tool(name: str, arguments: dict[str, Any]):
+def text_result(text: str, is_error: bool = False) -> types.CallToolResult:
+    return types.CallToolResult(
+        content=[types.TextContent(type="text", text=text)], is_error=is_error)
+
+
+async def call_tool(ctx: ServerRequestContext,
+                    params: types.CallToolRequestParams
+                    ) -> types.CallToolResult:
+    name, arguments = params.name, params.arguments or {}
+    try:
+        return handle_tool(name, arguments)
+    except Exception as error:             # errors go back as tool results
+        return text_result(str(error), is_error=True)
+
+
+def handle_tool(name: str, arguments: dict[str, Any]) -> types.CallToolResult:
     if name == "track_order":
         oid = arguments["order_id"].strip().upper()
         order = ORDERS.get(oid)
         if order is None:
-            return types.CallToolResult(
-                content=[types.TextContent(
-                    type="text", text=f"I can't find order {oid}.")],
-                isError=True)
+            return text_result(f"I can't find order {oid}.", is_error=True)
         return ui_result(
             f"Order {oid} ({order['item']}): {order['status']}. "
             f"{order['eta']}.",
@@ -162,13 +172,14 @@ async def call_tool(name: str, arguments: dict[str, Any]):
     raise ValueError(f"Unknown tool: {name}")
 
 
+app = Server("shophelp", version="1.0.0",
+             on_list_resources=list_resources, on_read_resource=read_resource,
+             on_list_tools=list_tools, on_call_tool=call_tool)
+
+
 async def main():
     async with mcp.server.stdio.stdio_server() as (read, write):
-        await app.run(read, write, InitializationOptions(
-            server_name="shophelp", server_version="1.0.0",
-            capabilities=app.get_capabilities(
-                notification_options=NotificationOptions(),
-                experimental_capabilities={})))
+        await app.run(read, write, app.create_initialization_options())
 
 
 if __name__ == "__main__":

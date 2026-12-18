@@ -6,13 +6,14 @@
 import re
 
 import uvicorn
+from a2a.helpers import new_message, new_text_message
 from a2a.server.agent_execution import AgentExecutor, RequestContext
-from a2a.server.apps import A2AStarletteApplication
 from a2a.server.events import EventQueue
 from a2a.server.request_handlers import DefaultRequestHandler
+from a2a.server.routes import create_agent_card_routes, create_jsonrpc_routes
 from a2a.server.tasks import InMemoryTaskStore
-from a2a.types import AgentCapabilities, AgentCard, AgentSkill
-from a2a.utils import new_agent_parts_message, new_agent_text_message
+from a2a.types import AgentCapabilities, AgentCard, AgentInterface, AgentSkill
+from starlette.applications import Starlette
 from a2ui.a2a import (get_a2ui_agent_extension, get_a2ui_messages,
                       renderer_capabilities_from_message, to_a2a_parts,
                       try_activate_a2ui_extension)
@@ -22,7 +23,9 @@ from shophelp_catalog import BASIC_ID, SHOPHELP_ID, GENERATOR
 AGENT_CARD = AgentCard(
     name="ShopHelp",
     description="Answers questions about orders at an online shop.",
-    url="http://localhost:10002/",
+    supported_interfaces=[AgentInterface(protocol_binding="JSONRPC",
+                                         protocol_version="1.0",
+                                         url="http://localhost:10002/")],
     version="1.0.0",
     default_input_modes=["text"],
     default_output_modes=["text"],
@@ -70,7 +73,7 @@ class ShopHelpExecutor(AgentExecutor):
         if caps is None:                      # this client cannot draw: words only
             words = re.sub(r"<a2ui>.*?</a2ui>", "", text, flags=re.S).strip()
             await event_queue.enqueue_event(
-                new_agent_text_message(words, context.context_id))
+                new_text_message(words, context_id=context.context_id))
             return
 
         processor = GENERATOR.create_processor(caps)
@@ -81,10 +84,10 @@ class ShopHelpExecutor(AgentExecutor):
             print("Rejected:", error)
             words = re.sub(r"<a2ui>.*?</a2ui>", "", text, flags=re.S).strip()
             await event_queue.enqueue_event(
-                new_agent_text_message(words, context.context_id))
+                new_text_message(words, context_id=context.context_id))
             return
-        await event_queue.enqueue_event(new_agent_parts_message(
-            to_a2a_parts(parts, version), context.context_id))
+        await event_queue.enqueue_event(new_message(
+            to_a2a_parts(parts, version), context_id=context.context_id))
 
     async def cancel(self, context, event_queue):
         raise NotImplementedError
@@ -92,6 +95,8 @@ class ShopHelpExecutor(AgentExecutor):
 
 if __name__ == "__main__":
     handler = DefaultRequestHandler(agent_executor=ShopHelpExecutor(),
-                                    task_store=InMemoryTaskStore())
-    app = A2AStarletteApplication(agent_card=AGENT_CARD, http_handler=handler).build()
+                                    task_store=InMemoryTaskStore(),
+                                    agent_card=AGENT_CARD)
+    app = Starlette(routes=create_agent_card_routes(AGENT_CARD)
+                    + create_jsonrpc_routes(handler, rpc_url="/"))
     uvicorn.run(app, host="localhost", port=10002)
