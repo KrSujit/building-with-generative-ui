@@ -20,12 +20,12 @@ def surf(fixed):
      {"id":"status","component":"Text","text":{"@path":"/status"},"variant":"caption"}]
     if fixed:
         d={c["id"]:c for c in comps}
-        d["pic"]["description"]="Blue trail running shoes"
-        d["edit"]["@accessibility"]={"label":"Edit return"}
-        d["remove"]["@accessibility"]={"label":"Delete item from return"}
-        d["edit_icon"]["@accessibility"]={"hidden":True}
-        d["remove_icon"]["@accessibility"]={"hidden":True}
-        d["status"]["@accessibility"]={"live":"polite"}
+        d["pic"]["description"] = "Blue trail running shoes"
+        d["edit"]["@accessibility"] = {"label": "Edit return"}
+        d["remove"]["@accessibility"] = {"label": "Delete item from return"}
+        d["edit_icon"]["@accessibility"] = {"hidden": True}
+        d["remove_icon"]["@accessibility"] = {"hidden": True}
+        d["status"]["@accessibility"] = {"live": "polite"}
     return [{"version":"1.0","createSurface":{"surfaceId":"return_"+("after" if fixed else "before"),"catalogId":B,"components":comps,
             "dataModel":{"reason":"","status":"Return window closes in 12 days"}}}]
 # Writes perf/a11y_before.json and perf/a11y_after.json for perf/axe_check.mjs.
