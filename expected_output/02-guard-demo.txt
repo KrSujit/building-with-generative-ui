@@ -5,4 +5,5 @@ cancel_order {'orderId': 'A1042'} -> allowed
 cancel_order {'orderId': 'B2001'} -> order B2001 does not belong to this user
 refund_all {} -> unknown action 'refund_all'
 rate_delivery {'stars': 5, 'admin': True} -> unexpected context keys ['admin']
+cancel_order {} -> missing context keys ['orderId']
 poisoned reply is valid A2UI

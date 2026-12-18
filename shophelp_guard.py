@@ -9,7 +9,7 @@ import re
 from urllib.parse import urlparse
 
 ALLOWED_HOSTS = {"shophelp.example", "img.shophelp.example"}
-URL_PROPS = {"url"}                      # Image, Video, AudioPlayer
+URL_PROPS = {"url", "posterUrl"}         # Image, Video, AudioPlayer
 MD_LINK = re.compile(r"\]\(([^)\s]+)")   # [text](url) inside Markdown
 MAX_MESSAGE_BYTES = 64_000
 
@@ -65,11 +65,19 @@ def authorize_action(user_id: str, action: dict, orders: dict) -> str | None:
     name = action.get("name")
     if name not in ACTIONS:
         return f"unknown action {name!r}"
-    extra = set(action.get("context", {})) - ACTIONS[name]
+    context = action.get("context") or {}
+    if not isinstance(context, dict):
+        return "context is not an object"
+    extra = set(context) - ACTIONS[name]
     if extra:
         return f"unexpected context keys {sorted(extra)}"
-    order_id = action.get("context", {}).get("orderId")
-    if order_id is not None:
+    missing = ACTIONS[name] - set(context)
+    if missing:
+        return f"missing context keys {sorted(missing)}"
+    if "orderId" in context:
+        order_id = context["orderId"]
+        if not isinstance(order_id, str):
+            return "orderId is not a string"
         order = orders.get(order_id)
         if order is None or order["owner"] != user_id:
             return f"order {order_id} does not belong to this user"

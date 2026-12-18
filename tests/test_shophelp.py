@@ -88,3 +88,9 @@ def test_recovers_from_lost_surface():
 def test_guard_blocks_phishing():
     import guard_demo
     assert len(check_outgoing(guard_demo.poisoned)) == 2
+    # ...and refuses actions with a missing, extra or foreign orderId.
+    from shophelp_guard import authorize_action
+    orders = {"A1042": {"owner": "u-17"}, "B2001": {"owner": "u-99"}}
+    ask = lambda ctx: authorize_action("u-17", {"name": "cancel_order", "context": ctx}, orders)
+    assert ask({"orderId": "A1042"}) is None
+    assert ask({}) and ask({"orderId": "B2001"}) and ask({"orderId": ["A1042"]})
