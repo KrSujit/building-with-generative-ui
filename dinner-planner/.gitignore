@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+web/node_modules/
+web/dist/
+flutter/build/
+flutter/.dart_tool/
+flutter/pubspec.lock

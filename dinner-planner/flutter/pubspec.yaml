@@ -1,0 +1,24 @@
+name: dinner_planner
+description: The Flutter client of the Dinner Planner sample (Chapter 9).
+publish_to: "none"
+version: 1.0.0
+
+environment:
+  sdk: ">=3.14.0 <4.0.0"
+  flutter: ">=3.50.0"
+
+dependencies:
+  a2ui_core: ^0.11.0
+  a2ui_flutter: ^0.7.0
+  flutter:
+    sdk: flutter
+  http: ^1.7.0
+  material_ui: ^1.14.0
+  uuid: ^4.7.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
