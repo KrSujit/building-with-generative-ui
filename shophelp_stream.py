@@ -1,6 +1,6 @@
 """ShopHelp over server-sent events (Chapter 21).
 
-    python shophelp_stream.py        # http://localhost:8001/chat/stream
+    python shophelp_stream.py        # http://localhost:8001/chat/stream (--port N to change)
 
 POST /chat/stream with {"session", "text" or "message", "metadata"}.
 The answer is a stream of events:
@@ -11,12 +11,15 @@ The answer is a stream of events:
 
 import json
 import re
+import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from a2ui.parser import A2uiPart, TextPart, to_message_dicts
 
 from shophelp_catalog import make_catalog_processor
+
+PORT = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 8001
 
 
 def demo_tokens(text):
@@ -80,5 +83,5 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print("ShopHelp streaming agent on http://localhost:8001/chat/stream")
-    ThreadingHTTPServer(("localhost", 8001), Handler).serve_forever()
+    print(f"ShopHelp streaming agent on http://localhost:{PORT}/chat/stream")
+    ThreadingHTTPServer(("localhost", PORT), Handler).serve_forever()
