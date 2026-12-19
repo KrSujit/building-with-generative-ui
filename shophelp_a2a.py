@@ -1,9 +1,10 @@
 """ShopHelp as an A2A agent with the A2UI extension (Chapter 21).
 
-    python shophelp_a2a.py      # serves http://localhost:10002
+    python shophelp_a2a.py      # serves http://localhost:10002 (--port N to change)
 """
 
 import re
+import sys
 
 import uvicorn
 from a2a.helpers import new_message, new_text_message
@@ -20,12 +21,14 @@ from a2ui.a2a import (get_a2ui_agent_extension, get_a2ui_messages,
 
 from shophelp_catalog import BASIC_ID, SHOPHELP_ID, GENERATOR
 
+PORT = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 10002
+
 AGENT_CARD = AgentCard(
     name="ShopHelp",
     description="Answers questions about orders at an online shop.",
     supported_interfaces=[AgentInterface(protocol_binding="JSONRPC",
                                          protocol_version="1.0",
-                                         url="http://localhost:10002/")],
+                                         url=f"http://localhost:{PORT}/")],
     version="1.0.0",
     default_input_modes=["text"],
     default_output_modes=["text"],
@@ -99,4 +102,4 @@ if __name__ == "__main__":
                                     agent_card=AGENT_CARD)
     app = Starlette(routes=create_agent_card_routes(AGENT_CARD)
                     + create_jsonrpc_routes(handler, rpc_url="/"))
-    uvicorn.run(app, host="localhost", port=10002)
+    uvicorn.run(app, host="localhost", port=PORT)

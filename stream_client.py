@@ -1,8 +1,9 @@
 """Prints the events of the ShopHelp stream as they arrive (Chapter 21)."""
-import json, time, httpx
+import json, sys, time, httpx
+PORT = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 8001
 start = time.monotonic()
 body = {"session": "s1", "text": "Where is my order A1042?"}
-with httpx.stream("POST", "http://localhost:8001/chat/stream", json=body, timeout=30) as r:
+with httpx.stream("POST", f"http://localhost:{PORT}/chat/stream", json=body, timeout=30) as r:
     event = None
     for line in r.iter_lines():
         if line.startswith("event: "):
