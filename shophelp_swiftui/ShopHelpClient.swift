@@ -1,4 +1,4 @@
-// The connection between the SwiftUI app and the ShopHelp agent (Chapter 19).
+// The connection between the SwiftUI app and the ShopHelp agent (Appendix I).
 import A2UICore
 import BasicCatalogSwiftUI
 import Foundation
