@@ -105,7 +105,12 @@ class Preview:
         return errors
 
     def surface(self, surface_id):
-        return self.processor.model.get_surface(surface_id)
+        surface = self.processor.model.get_surface(surface_id)
+        if surface is None:
+            known = sorted(self.processor.model.surfaces)
+            raise KeyError(f"No surface {surface_id!r} has been created. "
+                           f"Known surfaces: {known}")
+        return surface
 
     def data(self, surface_id, path="/"):
         return self.surface(surface_id).data_model.get(path)
