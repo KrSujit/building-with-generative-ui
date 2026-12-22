@@ -10,7 +10,7 @@ import re
 import warnings
 from datetime import datetime, timezone
 
-from a2ui.core.basic_catalog.v1_0 import BasicCatalog
+from a2ui.core.basic_catalog import BasicCatalog
 from a2ui.core.processing import MessageProcessor, MessageProcessorOptions
 from a2ui.core.resolution.data_context import DataContext
 from a2ui.core.validation import STRICT_VALIDATION, ValidationConfig
@@ -79,7 +79,7 @@ class Preview:
     """Receives A2UI messages and draws the surfaces they describe."""
 
     def __init__(self, catalog=None, streaming=False):
-        self.catalog = catalog or BasicCatalog()
+        self.catalog = catalog or BasicCatalog("1.0")
         config = STREAMING if streaming else STRICT_VALIDATION
         self.processor = MessageProcessor(
             [self.catalog], options=MessageProcessorOptions(validation_config=config))
@@ -130,6 +130,10 @@ class Preview:
             else:  # a plain value, coerced to a boolean
                 ok, message = result is True or str(result).lower() == "true", None
             if not ok:
+                # For a function call, the rule's own message overrides the result's;
+                # for a binding, the result's message comes first.
+                if "@call" in rule["condition"] and rule.get("message"):
+                    message = rule["message"]
                 failed.append(message or rule.get("message") or "Invalid value")
         return failed
 
