@@ -60,6 +60,7 @@ class ShopHelpWebAgent(ShopHelpAgent):
 
 SESSIONS = {}
 USE_GEMINI = "--gemini" in sys.argv
+PORT = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 8000
 
 
 def agent_for(session_id):
@@ -114,5 +115,5 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print("ShopHelp agent on http://localhost:8000/chat")
-    ThreadingHTTPServer(("localhost", 8000), Handler).serve_forever()
+    print(f"ShopHelp agent on http://localhost:{PORT}/chat")
+    ThreadingHTTPServer(("localhost", PORT), Handler).serve_forever()

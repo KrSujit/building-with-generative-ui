@@ -1,4 +1,4 @@
-// The connection between the Flutter app and the ShopHelp agent (Chapter 19).
+// The connection between the Flutter app and the ShopHelp agent (Appendix J).
 import 'dart:convert';
 
 import 'package:a2ui_core/a2ui_core.dart';

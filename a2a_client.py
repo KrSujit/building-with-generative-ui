@@ -6,7 +6,8 @@ import uuid
 
 import httpx
 
-AGENT = "http://localhost:10002/"
+PORT = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 10002
+AGENT = f"http://localhost:{PORT}/"
 A2UI_EXTENSION = "https://a2ui.org/a2a-extension/a2ui/v1.0"
 CAPABILITIES = {"1.0": {"supportedCatalogIds": [
     "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",

@@ -1,4 +1,4 @@
-# ShopHelp for iPhone, iPad and Mac (Chapter 19)
+# ShopHelp for iPhone, iPad and Mac (Appendix I)
 
 Add these three files to a new SwiftUI app in Xcode (iOS 17 or macOS 14 or later),
 then add the A2UI package: File > Add Package Dependencies, enter
