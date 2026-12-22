@@ -8,7 +8,7 @@ Every example has its expected output, with screenshots, in [`expected_output/`]
 
 ![The React client showing the order card](expected_output/screenshots/web-01-order-card.png)
 
-The screenshots from the book itself, of the tools and the Travel A2UI sample, are in [`book_screenshots/`](book_screenshots/README.md).
+The screenshots from the book itself, of the tools and Chapter 9's Dinner Planner sample, are in [`book_screenshots/`](book_screenshots/README.md).
 
 ## Run it in Colab (nothing to install)
 
@@ -46,6 +46,7 @@ pytest -q tests                                       # 11 tests
 
 | What | How to run it | Chapter |
 | --- | --- | --- |
+| Dinner Planner, the first app you run | `cd dinner-planner && python quickstart.py both` (add `--gemini` for a real model) → `http://127.0.0.1:8080`; see `dinner-planner/README.md` | 9 |
 | Agent, macros, preview renderer | `shophelp_agent.py`, `shophelp_macros.py`, `a2ui_preview.py` (imported by the notebooks and tests) | 14–17 |
 | Web server for the clients | `python shophelp_server.py` (add `--gemini` for a real model) → `http://localhost:8000/chat` | 18 |
 | React client | `cd shophelp-web && npm install && npm run dev` · tests: `npm test` | 18, 20 |

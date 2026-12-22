@@ -1,10 +1,10 @@
 # Screenshots from the book
 
-The screenshots in *Building with Generative UI*, captured on a real machine in December 2026. They show the tools and the Travel A2UI sample that the book uses; the output of this repository's own code is in [`../expected_output/`](../expected_output/README.md).
+The screenshots in *Building with Generative UI*, captured on a real machine in December 2026. They show the tools and Chapter 9's Dinner Planner sample (in [`../dinner-planner/`](../dinner-planner/README.md)); the output of this repository's own code is in [`../expected_output/`](../expected_output/README.md).
 
-## Figure 1.2: The same flight request answered as text (left) and as A2UI cards (right)
+## Figure 1.2: The same dinner request answered as text (left) and as A2UI cards (right)
 
-![Figure 1.2: The same flight request answered as text (left) and as A2UI cards (right)](fig-01-02.png)
+![Figure 1.2: The same dinner request answered as text (left) and as A2UI cards (right)](fig-01-02.png)
 
 ## Figure 2.2: A Colab notebook after running its first code cell
 
@@ -34,13 +34,13 @@ The screenshots in *Building with Generative UI*, captured on a real machine in 
 
 ![Figure 9.2: The quickstart script's output in a terminal](fig-09-02.png)
 
-## Figure 9.3: The Travel A2UI web client on its sample trip
+## Figure 9.3: The Dinner Planner web client on its sample week
 
-![Figure 9.3: The Travel A2UI web client on its sample trip](fig-09-03.png)
+![Figure 9.3: The Dinner Planner web client on its sample week](fig-09-03.png)
 
-## Figure 9.4: The Flutter client in a phone layout, with the trip sheet open
+## Figure 9.4: The Flutter client in a phone layout, with the plan sheet open
 
-![Figure 9.4: The Flutter client in a phone layout, with the trip sheet open](fig-09-04.png)
+![Figure 9.4: The Flutter client in a phone layout, with the plan sheet open](fig-09-04.png)
 
 ## Figure 9.5: A2UI surfaces outlined in blue, app code outlined in grey
 

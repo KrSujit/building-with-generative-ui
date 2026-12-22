@@ -1,0 +1,4 @@
+# The Dinner Planner server, at the versions it was tested with.
+a2ui-agent-sdk==0.14.1
+google-genai==3.11.1
+pytest==9.2.0               # for the tests in tests/

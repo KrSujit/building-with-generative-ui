@@ -1,0 +1,380 @@
+{
+ "serves": 4,
+ "recipes": [
+  {
+   "id": "lemon-chickpea-stew",
+   "title": "Lemon chickpea stew",
+   "diet": "Vegan",
+   "minutes": 35,
+   "cost": 2.4,
+   "summary": "Chickpeas and spinach in a bright lemon and garlic broth.",
+   "ingredients": [
+    {
+     "name": "Chickpeas",
+     "amount": 800,
+     "unit": "g"
+    },
+    {
+     "name": "Spinach",
+     "amount": 200,
+     "unit": "g"
+    },
+    {
+     "name": "Lemons",
+     "amount": 2,
+     "unit": "pcs"
+    },
+    {
+     "name": "Garlic",
+     "amount": 4,
+     "unit": "cloves"
+    },
+    {
+     "name": "Vegetable stock",
+     "amount": 750,
+     "unit": "ml"
+    }
+   ]
+  },
+  {
+   "id": "miso-mushroom-noodles",
+   "title": "Miso mushroom noodles",
+   "diet": "Vegan",
+   "minutes": 25,
+   "cost": 2.9,
+   "summary": "Udon noodles with mushrooms in a quick miso glaze.",
+   "ingredients": [
+    {
+     "name": "Udon noodles",
+     "amount": 600,
+     "unit": "g"
+    },
+    {
+     "name": "Mushrooms",
+     "amount": 400,
+     "unit": "g"
+    },
+    {
+     "name": "White miso",
+     "amount": 60,
+     "unit": "g"
+    },
+    {
+     "name": "Spring onions",
+     "amount": 6,
+     "unit": "pcs"
+    }
+   ]
+  },
+  {
+   "id": "halloumi-traybake",
+   "title": "Halloumi and pepper traybake",
+   "diet": "Vegetarian",
+   "minutes": 40,
+   "cost": 3.6,
+   "summary": "Roasted peppers, red onion and halloumi, all on one tray.",
+   "ingredients": [
+    {
+     "name": "Halloumi",
+     "amount": 450,
+     "unit": "g"
+    },
+    {
+     "name": "Peppers",
+     "amount": 4,
+     "unit": "pcs"
+    },
+    {
+     "name": "Red onions",
+     "amount": 2,
+     "unit": "pcs"
+    },
+    {
+     "name": "Olive oil",
+     "amount": 45,
+     "unit": "ml"
+    }
+   ]
+  },
+  {
+   "id": "spinach-ricotta-pasta",
+   "title": "Spinach and ricotta pasta",
+   "diet": "Vegetarian",
+   "minutes": 20,
+   "cost": 2.1,
+   "summary": "Pasta in a creamy spinach and ricotta sauce.",
+   "ingredients": [
+    {
+     "name": "Pasta",
+     "amount": 500,
+     "unit": "g"
+    },
+    {
+     "name": "Ricotta",
+     "amount": 250,
+     "unit": "g"
+    },
+    {
+     "name": "Spinach",
+     "amount": 200,
+     "unit": "g"
+    },
+    {
+     "name": "Parmesan",
+     "amount": 60,
+     "unit": "g"
+    }
+   ]
+  },
+  {
+   "id": "black-bean-tacos",
+   "title": "Smoky black bean tacos",
+   "diet": "Vegan",
+   "minutes": 20,
+   "cost": 2.2,
+   "summary": "Black beans with smoked paprika, lime and crunchy slaw.",
+   "ingredients": [
+    {
+     "name": "Black beans",
+     "amount": 800,
+     "unit": "g"
+    },
+    {
+     "name": "Tortillas",
+     "amount": 12,
+     "unit": "pcs"
+    },
+    {
+     "name": "Red cabbage",
+     "amount": 300,
+     "unit": "g"
+    },
+    {
+     "name": "Limes",
+     "amount": 2,
+     "unit": "pcs"
+    }
+   ]
+  },
+  {
+   "id": "sweet-potato-curry",
+   "title": "Sweet potato and lentil curry",
+   "diet": "Vegan",
+   "minutes": 45,
+   "cost": 1.9,
+   "summary": "A mild coconut curry with red lentils and sweet potato.",
+   "ingredients": [
+    {
+     "name": "Sweet potatoes",
+     "amount": 800,
+     "unit": "g"
+    },
+    {
+     "name": "Red lentils",
+     "amount": 250,
+     "unit": "g"
+    },
+    {
+     "name": "Coconut milk",
+     "amount": 400,
+     "unit": "ml"
+    },
+    {
+     "name": "Curry paste",
+     "amount": 60,
+     "unit": "g"
+    },
+    {
+     "name": "Rice",
+     "amount": 300,
+     "unit": "g"
+    }
+   ]
+  },
+  {
+   "id": "egg-fried-rice",
+   "title": "Vegetable egg fried rice",
+   "diet": "Vegetarian",
+   "minutes": 15,
+   "cost": 1.5,
+   "summary": "A ten-minute supper from rice, eggs and frozen peas.",
+   "ingredients": [
+    {
+     "name": "Cooked rice",
+     "amount": 800,
+     "unit": "g"
+    },
+    {
+     "name": "Eggs",
+     "amount": 4,
+     "unit": "pcs"
+    },
+    {
+     "name": "Frozen peas",
+     "amount": 200,
+     "unit": "g"
+    },
+    {
+     "name": "Soy sauce",
+     "amount": 45,
+     "unit": "ml"
+    }
+   ]
+  },
+  {
+   "id": "chicken-orzo",
+   "title": "Lemon chicken orzo",
+   "diet": "",
+   "minutes": 35,
+   "cost": 3.4,
+   "summary": "Chicken thighs and orzo cooked in one pan with lemon.",
+   "ingredients": [
+    {
+     "name": "Chicken thighs",
+     "amount": 600,
+     "unit": "g"
+    },
+    {
+     "name": "Orzo",
+     "amount": 300,
+     "unit": "g"
+    },
+    {
+     "name": "Lemons",
+     "amount": 1,
+     "unit": "pcs"
+    },
+    {
+     "name": "Chicken stock",
+     "amount": 750,
+     "unit": "ml"
+    }
+   ]
+  },
+  {
+   "id": "salmon-greens",
+   "title": "Salmon with garlic greens",
+   "diet": "Gluten-free",
+   "minutes": 25,
+   "cost": 4.8,
+   "summary": "Roast salmon with broccoli and green beans.",
+   "ingredients": [
+    {
+     "name": "Salmon fillets",
+     "amount": 4,
+     "unit": "pcs"
+    },
+    {
+     "name": "Broccoli",
+     "amount": 400,
+     "unit": "g"
+    },
+    {
+     "name": "Green beans",
+     "amount": 200,
+     "unit": "g"
+    },
+    {
+     "name": "Garlic",
+     "amount": 3,
+     "unit": "cloves"
+    }
+   ]
+  },
+  {
+   "id": "beef-ragu",
+   "title": "Slow beef ragu",
+   "diet": "",
+   "minutes": 120,
+   "cost": 3.8,
+   "summary": "A Sunday ragu with rigatoni. Most of the time is simmering.",
+   "ingredients": [
+    {
+     "name": "Beef mince",
+     "amount": 500,
+     "unit": "g"
+    },
+    {
+     "name": "Chopped tomatoes",
+     "amount": 800,
+     "unit": "g"
+    },
+    {
+     "name": "Rigatoni",
+     "amount": 500,
+     "unit": "g"
+    },
+    {
+     "name": "Carrots",
+     "amount": 2,
+     "unit": "pcs"
+    },
+    {
+     "name": "Onions",
+     "amount": 2,
+     "unit": "pcs"
+    }
+   ]
+  },
+  {
+   "id": "shakshuka",
+   "title": "Shakshuka",
+   "diet": "Vegetarian",
+   "minutes": 30,
+   "cost": 1.8,
+   "summary": "Eggs baked in a spiced tomato and pepper sauce.",
+   "ingredients": [
+    {
+     "name": "Eggs",
+     "amount": 8,
+     "unit": "pcs"
+    },
+    {
+     "name": "Chopped tomatoes",
+     "amount": 800,
+     "unit": "g"
+    },
+    {
+     "name": "Peppers",
+     "amount": 2,
+     "unit": "pcs"
+    },
+    {
+     "name": "Bread",
+     "amount": 1,
+     "unit": "loaf"
+    }
+   ]
+  },
+  {
+   "id": "peanut-tofu-bowls",
+   "title": "Peanut tofu bowls",
+   "diet": "Vegan",
+   "minutes": 30,
+   "cost": 2.7,
+   "summary": "Crispy tofu, rice and greens with a peanut and lime sauce.",
+   "ingredients": [
+    {
+     "name": "Tofu",
+     "amount": 450,
+     "unit": "g"
+    },
+    {
+     "name": "Rice",
+     "amount": 300,
+     "unit": "g"
+    },
+    {
+     "name": "Peanut butter",
+     "amount": 90,
+     "unit": "g"
+    },
+    {
+     "name": "Pak choi",
+     "amount": 4,
+     "unit": "pcs"
+    }
+   ]
+  }
+ ]
+}
